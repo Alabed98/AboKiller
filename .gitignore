@@ -1,0 +1,39 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+**/build/
+app/release/
+release-output/
+*.apk
+*.aab
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment & secrets (NEVER commit)
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+google-services.json
+
+# OS / Misc
+.DS_Store
+Thumbs.db
+*.log
+*.hprof

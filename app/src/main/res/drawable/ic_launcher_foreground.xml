@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!--
+        AboCheck-Emblem vollständig innerhalb des 66x66-dp-Safe-Zone-Kreises
+        (Zentrum 54,54; maximaler Radius <= 31 dp < 33 dp).
+    -->
+
+    <!-- Stilisierte Vertrags-/Kalenderkarte in Marken-Mineralweiß -->
+    <path
+        android:fillColor="#F7FAFA"
+        android:pathData="M36,32 H65 A7,7 0 0,1 72,39 V66 A7,7 0 0,1 65,73 H36 A7,7 0 0,1 29,66 V39 A7,7 0 0,1 36,32 Z" />
+
+    <!-- Ruhige Kalender-Kopfzeile in hellem Petrol-Container -->
+    <path
+        android:fillColor="#CBEBF0"
+        android:pathData="M36,32 H65 A7,7 0 0,1 72,39 V43 H29 V39 A7,7 0 0,1 36,32 Z" />
+
+    <!-- Zwei symmetrische Kalender-Pins oben -->
+    <path
+        android:fillColor="#F7FAFA"
+        android:pathData="M42,27 A2,2 0 0,1 44,29 V33 A2,2 0 0,1 42,35 A2,2 0 0,1 40,33 V29 A2,2 0 0,1 42,27 Z" />
+    <path
+        android:fillColor="#F7FAFA"
+        android:pathData="M59,27 A2,2 0 0,1 61,29 V33 A2,2 0 0,1 59,35 A2,2 0 0,1 57,33 V29 A2,2 0 0,1 59,27 Z" />
+
+    <!-- Dezente Abo-/Kostenzeilen auf der Karte -->
+    <path
+        android:pathData="M36,52 H52"
+        android:strokeColor="#6E9CA3"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.6" />
+    <path
+        android:pathData="M36,61 H47.5"
+        android:strokeColor="#A7C7CC"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.6" />
+
+    <!-- Tiefes Petrol-Cutout für messerscharfe Trennung zwischen Karte und Häkchen-Badge -->
+    <path
+        android:fillColor="#083D45"
+        android:pathData="M66,50.5 A14.5,14.5 0 1,0 66,79.5 A14.5,14.5 0 1,0 66,50.5 Z" />
+
+    <!-- Markantes Check-Badge in hellem Marken-Mint-Petrol -->
+    <path
+        android:fillColor="#7CD4E0"
+        android:pathData="M66,53.2 A11.8,11.8 0 1,0 66,76.8 A11.8,11.8 0 1,0 66,53.2 Z" />
+
+    <!-- Kräftiges AboCheck-Häkchen mit hohem Kontrast (7,74:1) -->
+    <path
+        android:pathData="M60.8,65.2 L64.3,68.7 L71.4,61.6"
+        android:strokeColor="#00363D"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.5" />
+</vector>

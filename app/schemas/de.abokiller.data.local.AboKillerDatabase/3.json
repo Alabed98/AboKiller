@@ -1,0 +1,266 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "e4121c4efc1bc8045c6ad4a55971f666",
+    "entities": [
+      {
+        "tableName": "subscriptions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `uuid` TEXT NOT NULL, `name` TEXT NOT NULL, `provider` TEXT, `category` TEXT NOT NULL, `price_cents` INTEGER NOT NULL, `currency_code` TEXT NOT NULL DEFAULT 'EUR', `billing_interval` TEXT NOT NULL, `custom_interval_label` TEXT, `status` TEXT NOT NULL DEFAULT 'ACTIVE', `start_date` TEXT, `next_payment_date` TEXT, `cancellation_deadline` TEXT, `contract_end_date` TEXT, `notice_period_text` TEXT, `auto_renew` INTEGER NOT NULL DEFAULT 1, `reminder_hour` INTEGER, `reminder_minute` INTEGER, `cancellation_url` TEXT, `notes` TEXT, `created_at` INTEGER NOT NULL, `updated_at` INTEGER NOT NULL, `status_changed_at` INTEGER, `is_trial` INTEGER NOT NULL DEFAULT 0, `customer_number` TEXT, `cancellation_email` TEXT, `is_monthly_cancellable` INTEGER NOT NULL DEFAULT 0)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uuid",
+            "columnName": "uuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "provider",
+            "columnName": "provider",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "priceCents",
+            "columnName": "price_cents",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currencyCode",
+            "columnName": "currency_code",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'EUR'"
+          },
+          {
+            "fieldPath": "billingInterval",
+            "columnName": "billing_interval",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "customIntervalLabel",
+            "columnName": "custom_interval_label",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true,
+            "defaultValue": "'ACTIVE'"
+          },
+          {
+            "fieldPath": "startDate",
+            "columnName": "start_date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nextPaymentDate",
+            "columnName": "next_payment_date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cancellationDeadline",
+            "columnName": "cancellation_deadline",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "contractEndDate",
+            "columnName": "contract_end_date",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "noticePeriodText",
+            "columnName": "notice_period_text",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "autoRenew",
+            "columnName": "auto_renew",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "1"
+          },
+          {
+            "fieldPath": "reminderHour",
+            "columnName": "reminder_hour",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "reminderMinute",
+            "columnName": "reminder_minute",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "cancellationUrl",
+            "columnName": "cancellation_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updated_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "statusChangedAt",
+            "columnName": "status_changed_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isTrial",
+            "columnName": "is_trial",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "customerNumber",
+            "columnName": "customer_number",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cancellationEmail",
+            "columnName": "cancellation_email",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isMonthlyCancellable",
+            "columnName": "is_monthly_cancellable",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_subscriptions_uuid",
+            "unique": true,
+            "columnNames": [
+              "uuid"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_subscriptions_uuid` ON `${TABLE_NAME}` (`uuid`)"
+          },
+          {
+            "name": "index_subscriptions_status_deadline",
+            "unique": false,
+            "columnNames": [
+              "status",
+              "cancellation_deadline"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_subscriptions_status_deadline` ON `${TABLE_NAME}` (`status`, `cancellation_deadline`)"
+          }
+        ]
+      },
+      {
+        "tableName": "reminder_offsets",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `subscription_id` INTEGER NOT NULL, `days_before` INTEGER NOT NULL, `is_enabled` INTEGER NOT NULL DEFAULT 1, `last_fired_for_deadline` TEXT, FOREIGN KEY(`subscription_id`) REFERENCES `subscriptions`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subscriptionId",
+            "columnName": "subscription_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "daysBefore",
+            "columnName": "days_before",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isEnabled",
+            "columnName": "is_enabled",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "1"
+          },
+          {
+            "fieldPath": "lastFiredForDeadline",
+            "columnName": "last_fired_for_deadline",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_reminder_offsets_sub_days",
+            "unique": true,
+            "columnNames": [
+              "subscription_id",
+              "days_before"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_reminder_offsets_sub_days` ON `${TABLE_NAME}` (`subscription_id`, `days_before`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "subscriptions",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "subscription_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e4121c4efc1bc8045c6ad4a55971f666')"
+    ]
+  }
+}

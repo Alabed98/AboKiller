@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">AboCheck</string>
+    <string name="app_tagline">Behalte deine Abos und Kündigungsfristen im Blick</string>
+    <string name="currency_symbol_eur">€</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Übersicht</string>
+    <string name="nav_subscriptions">Abos</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="action_add_subscription">Abo hinzufügen</string>
+    <string name="action_first_subscription">Erstes Abo anlegen</string>
+    <string name="action_new_subscription">Neues Abo anlegen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_save_subscription">Abo speichern</string>
+    <string name="action_save_changes">Änderungen speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_edit">Bearbeiten</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_delete_permanently">Endgültig löschen</string>
+    <string name="action_undo">Rückgängig</string>
+    <string name="action_retry">Erneut versuchen</string>
+    <string name="action_view_all">Alle ansehen</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_more_options">Weitere Optionen</string>
+    <string name="action_sort">Liste sortieren</string>
+    <string name="action_clear_date">Datum entfernen</string>
+    <string name="action_continue">Weiter</string>
+    <string name="action_discard">Verwerfen</string>
+    <string name="action_keep_editing">Weiter bearbeiten</string>
+
+    <!-- Kategorien -->
+    <string name="category_streaming">Streaming</string>
+    <string name="category_fitness">Fitness</string>
+    <string name="category_software">Software</string>
+    <string name="category_telecom">Mobilfunk &amp; Internet</string>
+    <string name="category_insurance">Versicherung</string>
+    <string name="category_news_media">News &amp; Medien</string>
+    <string name="category_mobility">Mobilität</string>
+    <string name="category_utilities">Haushalt &amp; Energie</string>
+    <string name="category_other">Sonstiges</string>
+
+    <!-- Abrechnungsintervalle -->
+    <string name="interval_weekly">Wöchentlich</string>
+    <string name="interval_monthly">Monatlich</string>
+    <string name="interval_quarterly">Vierteljährlich</string>
+    <string name="interval_semi_annually">Halbjährlich</string>
+    <string name="interval_yearly">Jährlich</string>
+    <string name="interval_custom">Individuell</string>
+
+    <string name="interval_short_weekly">/ Woche</string>
+    <string name="interval_short_monthly">/ Monat</string>
+    <string name="interval_short_quarterly">/ Quartal</string>
+    <string name="interval_short_semi_annually">/ Halbjahr</string>
+    <string name="interval_short_yearly">/ Jahr</string>
+    <string name="interval_short_custom">Individuell</string>
+
+    <!-- Statuswerte -->
+    <string name="status_active">Aktiv</string>
+    <string name="status_paused">Pausiert</string>
+    <string name="status_cancelled">Gekündigt</string>
+    <string name="status_ended">Beendet</string>
+    <string name="status_archived">Archiviert</string>
+
+    <string name="status_desc_active">Zählt zu den aktiven Kosten und sendet Erinnerungen.</string>
+    <string name="status_desc_paused">Vorübergehend ausgesetzt – keine Kosten, keine Erinnerungen.</string>
+    <string name="status_desc_cancelled">Bereits gekündigt – im Archiv sichtbar, keine Erinnerungen.</string>
+    <string name="status_desc_ended">Vertrag ausgelaufen – im Archiv sichtbar, keine Erinnerungen.</string>
+    <string name="status_desc_archived">Abgelegt im Archiv – keine Kosten, keine Erinnerungen.</string>
+
+    <!-- Frist-Status Badges -->
+    <string name="deadline_overdue_days">Überfällig (vor %1$d Tagen)</string>
+    <string name="deadline_overdue_one_day">Überfällig (gestern)</string>
+    <string name="deadline_due_today">Heute kündigen</string>
+    <string name="deadline_remaining_one_day">Morgen fällig</string>
+    <string name="deadline_remaining_days">Noch %1$d Tage</string>
+    <string name="deadline_missing">Frist fehlt</string>
+    <string name="deadline_inactive">Keine Erinnerung</string>
+    <string name="deadline_date_prefix">Bis %1$s</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_section_upcoming">Als Nächstes kündigen</string>
+    <string name="dashboard_section_costs">Kostenübersicht</string>
+    <string name="dashboard_section_categories">Ausgaben nach Kategorie</string>
+    <string name="dashboard_monthly_label">Monatlich (rechnerisch)</string>
+    <string name="dashboard_yearly_label">Jährlich (rechnerisch)</string>
+    <string name="dashboard_active_count_one">1 aktives Abo</string>
+    <string name="dashboard_active_count_many">%1$d aktive Abos</string>
+    <string name="dashboard_normalized_hint">Rechnerische Vergleichswerte aktiver Abos. Tatsächliche Abbuchungen hängen vom Zahlungsintervall ab.</string>
+    <string name="dashboard_custom_excluded_one">+ 1 Abo mit individuellem Rhythmus nicht eingerechnet</string>
+    <string name="dashboard_custom_excluded_many">+ %1$d Abos mit individuellem Rhythmus nicht eingerechnet</string>
+    <string name="dashboard_inactive_hidden_one">1 pausiertes oder archiviertes Abo ausgeblendet – anzeigen</string>
+    <string name="dashboard_inactive_hidden_many">%1$d pausierte oder archivierte Abos ausgeblendet – anzeigen</string>
+    <string name="dashboard_missing_deadlines_one">1 aktives Abo ohne Kündigungstermin – ergänzen für Erinnerungen</string>
+    <string name="dashboard_missing_deadlines_many">%1$d aktive Abos ohne Kündigungstermin – ergänzen für Erinnerungen</string>
+    <string name="dashboard_no_deadlines_title">Noch kein Kündigungstermin hinterlegt</string>
+    <string name="dashboard_no_deadlines_body">Trage bei deinen aktiven Abos den spätesten Kündigungstermin ein, um rechtzeitig erinnert zu werden.</string>
+    <string name="dashboard_no_deadlines_action">Abos prüfen</string>
+    <string name="dashboard_all_clear_title">Keine Frist in den nächsten 30 Tagen</string>
+    <string name="dashboard_all_clear_body">Alle hinterlegten Kündigungstermine liegen weiter in der Zukunft.</string>
+    <string name="dashboard_empty_title">Behalte deine Abos im Blick</string>
+    <string name="dashboard_empty_body">Trage dein erstes Abo ein, um Monatskosten und Kündigungsfristen offline auf deinem Gerät zu verwalten.</string>
+    <string name="dashboard_no_active_title">Keine aktiven Abos</string>
+    <string name="dashboard_no_active_body_one">Du hast 1 pausiertes oder archiviertes Abo. Aktive Verträge erscheinen hier mit ihren Kosten und Fristen.</string>
+    <string name="dashboard_no_active_body">Du hast %1$d pausierte oder archivierte Abos. Aktive Verträge erscheinen hier mit ihren Kosten und Fristen.</string>
+    <string name="dashboard_view_inactive">Inaktive Abos ansehen</string>
+    <string name="dashboard_category_share">%1$d %%</string>
+    <string name="dashboard_per_month_approx">≈ %1$s / Mon.</string>
+    <string name="dashboard_per_month_value">%1$s / Monat</string>
+
+    <!-- Abo-Liste -->
+    <string name="list_filter_active">Aktiv (%1$d)</string>
+    <string name="list_filter_paused">Pausiert (%1$d)</string>
+    <string name="list_filter_archive">Archiv (%1$d)</string>
+    <string name="list_sort_deadline">Nächster Kündigungstermin</string>
+    <string name="list_sort_cost">Höchste Monatskosten</string>
+    <string name="list_sort_name">Name (A–Z)</string>
+    <string name="list_empty_active_title">Noch keine aktiven Abos</string>
+    <string name="list_empty_active_body">Lege dein erstes Abo an, um Kosten und Fristen im Blick zu behalten.</string>
+    <string name="list_empty_paused_title">Keine pausierten Abos</string>
+    <string name="list_empty_paused_body">Pausierte Verträge erscheinen hier und lösen vorübergehend keine Erinnerungen aus.</string>
+    <string name="list_empty_archive_title">Das Archiv ist leer</string>
+    <string name="list_empty_archive_body">Gekündigte, beendete und archivierte Abos bleiben hier als Übersicht erhalten.</string>
+
+    <!-- Formular (Abo anlegen / bearbeiten) -->
+    <string name="editor_title_new">Neues Abo</string>
+    <string name="editor_title_edit">Abo bearbeiten</string>
+    <string name="editor_section_core">Kerndaten</string>
+    <string name="editor_section_deadlines">Kündigung &amp; Erinnerungen</string>
+    <string name="editor_section_optional">Weitere Vertragsdetails (optional)</string>
+    <string name="editor_field_name">Name des Abos *</string>
+    <string name="editor_field_name_placeholder">z. B. Netflix, Fitnessstudio</string>
+    <string name="editor_field_price">Preis in € *</string>
+    <string name="editor_field_price_placeholder">z. B. 9,99</string>
+    <string name="editor_field_price_zero_hint">Kostenlos / Testphase</string>
+    <string name="editor_field_interval">Zahlungsintervall *</string>
+    <string name="editor_field_custom_interval">Individueller Rhythmus (optional)</string>
+    <string name="editor_field_custom_interval_placeholder">z. B. alle 2 Jahre</string>
+    <string name="editor_custom_interval_hint">Individuelle Intervalle werden nicht automatisch in die Monats-/Jahressumme eingerechnet.</string>
+    <string name="editor_cost_preview">Rechnerisch: %1$s / Monat · %2$s / Jahr</string>
+    <string name="editor_field_category">Kategorie *</string>
+    <string name="editor_field_deadline">Spätester Kündigungstermin (empfohlen)</string>
+    <string name="editor_field_deadline_placeholder">Datum auswählen</string>
+    <string name="editor_field_deadline_hint">Trage das konkrete Datum aus deinen Vertragsunterlagen ein.</string>
+    <string name="editor_field_reminders">Erinnerungs-Vorlauf</string>
+    <string name="editor_reminder_time_hint">Erinnerung erfolgt jeweils um %1$s Uhr Ortszeit.</string>
+    <string name="editor_reminder_needs_deadline_hint">Wird aktiv, sobald du einen Kündigungstermin einträgst.</string>
+    <string name="editor_reminder_past_hint">Bereits vergangene Zeitpunkte werden übersprungen.</string>
+    <string name="editor_reminder_day_0">Am Tag selbst</string>
+    <string name="editor_reminder_day_1">1 Tag</string>
+    <string name="editor_reminder_day_n">%1$d Tage</string>
+    <string name="editor_field_status">Status</string>
+    <string name="editor_status_inactive_hint">Bei diesem Status werden keine Erinnerungen gesendet.</string>
+    <string name="editor_field_provider">Anbieter</string>
+    <string name="editor_field_next_payment">Nächstes Zahlungsdatum</string>
+    <string name="editor_field_start_date">Startdatum</string>
+    <string name="editor_field_contract_end">Vertragsende</string>
+    <string name="editor_field_notice_period">Kündigungsfrist (Notiz)</string>
+    <string name="editor_field_notice_period_placeholder">z. B. 30 Tage zum Monatsende</string>
+    <string name="editor_field_notice_period_hint">Reine Textnotiz – wird nicht automatisch in ein Datum umgerechnet.</string>
+    <string name="editor_field_auto_renew">Automatische Verlängerung</string>
+    <string name="editor_field_cancellation_url">Kündigungslink (https://)</string>
+    <string name="editor_field_cancellation_url_placeholder">https://…</string>
+    <string name="editor_field_notes">Notizen</string>
+    <string name="editor_field_notes_hint">Keine Passwörter, PINs oder Bankdaten eintragen.</string>
+    <string name="editor_discard_title">Änderungen verwerfen?</string>
+    <string name="editor_discard_body">Deine Eingaben wurden noch nicht gespeichert.</string>
+
+    <!-- Validierung & Fehler -->
+    <string name="error_name_blank">Bitte gib einen Namen für das Abo ein (z. B. Netflix).</string>
+    <string name="error_name_too_long">Der Name darf höchstens 100 Zeichen lang sein.</string>
+    <string name="error_price_invalid">Bitte gib einen gültigen Betrag in Euro ein (z. B. 9,99).</string>
+    <string name="error_price_negative">Der Betrag darf nicht negativ sein.</string>
+    <string name="error_price_too_high">Der Betrag ist zu hoch.</string>
+    <string name="error_provider_too_long">Der Anbietername darf höchstens 100 Zeichen lang sein.</string>
+    <string name="error_custom_interval_too_long">Die Angabe zum individuellen Rhythmus darf höchstens 100 Zeichen lang sein.</string>
+    <string name="error_notice_period_too_long">Die Notiz zur Kündigungsfrist darf höchstens 200 Zeichen lang sein.</string>
+    <string name="error_notes_too_long">Notizen dürfen höchstens 2.000 Zeichen lang sein.</string>
+    <string name="error_url_invalid">Bitte gib eine gültige https://-Adresse ein.</string>
+    <string name="error_date_out_of_range">Das Datum liegt außerhalb des gültigen Bereichs.</string>
+    <string name="error_deadline_past_warning">Dieses Datum liegt in der Vergangenheit. Es werden keine Erinnerungen geplant.</string>
+    <string name="error_save_failed_title">Speichern fehlgeschlagen</string>
+    <string name="error_save_failed">Das Abo konnte nicht gespeichert werden. Bitte versuche es erneut.</string>
+    <string name="error_load_failed">Die Daten konnten gerade nicht geladen werden.</string>
+    <string name="error_no_browser">Es wurde kein Browser zum Öffnen des Links gefunden.</string>
+
+    <!-- Abo-Detail -->
+    <string name="detail_title">Vertragsdetails</string>
+    <string name="detail_section_deadline">Kündigung &amp; Erinnerungen</string>
+    <string name="detail_section_contract">Vertragsdaten</string>
+    <string name="detail_field_category">Kategorie</string>
+    <string name="detail_deadline_label">Spätester Kündigungstermin</string>
+    <string name="detail_reminders_label">Geplante Erinnerungen</string>
+    <string name="detail_reminders_none">Keine Erinnerungen ausgewählt</string>
+    <string name="detail_reminders_summary">%1$s vorher um %2$s Uhr</string>
+    <string name="detail_reminders_same_day_only">Am Tag selbst um %1$s Uhr</string>
+    <string name="detail_reminders_days_and_same_day">%1$s vorher und am Tag selbst um %2$s Uhr</string>
+    <string name="detail_no_deadline_title">Kein Kündigungstermin hinterlegt</string>
+    <string name="detail_no_deadline_action">Termin nachtragen</string>
+    <string name="detail_inactive_reminders_info">Inaktive Verträge lösen keine Erinnerungen aus.</string>
+    <string name="detail_action_mark_cancelled">Als gekündigt markieren</string>
+    <string name="detail_action_change_status">Status ändern</string>
+    <string name="detail_action_move_to_archive">Ins Archiv verschieben</string>
+    <string name="detail_action_open_link">Kündigungslink öffnen</string>
+    <string name="detail_open_link_dialog_title">Externen Link öffnen?</string>
+    <string name="detail_open_link_dialog_body">Du verlässt AboCheck und öffnest %1$s im Browser.</string>
+    <string name="detail_open_link_confirm">Im Browser öffnen</string>
+    <string name="detail_delete_title">„%1$s“ wirklich löschen?</string>
+    <string name="detail_delete_body">Alle Angaben und geplanten Erinnerungen zu diesem Abo werden unwiderruflich entfernt.</string>
+    <string name="detail_not_found_title">Abo nicht mehr vorhanden</string>
+    <string name="detail_not_found_body">Dieser Eintrag wurde bereits gelöscht.</string>
+    <string name="detail_back_to_dashboard">Zur Übersicht</string>
+    <string name="detail_auto_renew_yes">Ja</string>
+    <string name="detail_auto_renew_no">Nein</string>
+    <string name="detail_status_sheet_title">Status wählen</string>
+
+    <!-- Snackbars -->
+    <string name="snackbar_saved">„%1$s“ gespeichert</string>
+    <string name="snackbar_marked_cancelled">„%1$s“ als gekündigt markiert</string>
+    <string name="snackbar_moved_to_archive">„%1$s“ ins Archiv verschoben</string>
+    <string name="snackbar_status_updated">Status aktualisiert</string>
+    <string name="snackbar_deleted">„%1$s“ wurde gelöscht</string>
+    <string name="snackbar_all_deleted">Alle Daten wurden gelöscht</string>
+    <string name="snackbar_notifications_enabled">Erinnerungen sind aktiviert</string>
+
+    <!-- Berechtigungen & Akku -->
+    <string name="permission_sheet_title">Rechtzeitig an Kündigungsfristen erinnern?</string>
+    <string name="permission_sheet_body">Damit dich AboCheck vor dem Kündigungstermin von „%1$s“ (%2$s) erinnern kann, braucht die App die Erlaubnis für Benachrichtigungen. Alle Erinnerungen laufen offline auf deinem Gerät.</string>
+    <string name="permission_sheet_confirm">Erinnerungen aktivieren</string>
+    <string name="permission_sheet_later">Jetzt nicht</string>
+    <string name="permission_banner_title">Benachrichtigungen sind deaktiviert</string>
+    <string name="permission_banner_body">Aktiviere Benachrichtigungen in den Android-Einstellungen, damit du keine Kündigungsfrist verpasst.</string>
+    <string name="permission_banner_action_enable">Aktivieren</string>
+    <string name="permission_banner_action_settings">Einstellungen öffnen</string>
+
+    <!-- Einstellungen -->
+    <string name="settings_section_notifications">Benachrichtigungen</string>
+    <string name="settings_notification_status_label">Benachrichtigungsstatus</string>
+    <string name="settings_notification_status_on">Aktiv</string>
+    <string name="settings_notification_status_off">Deaktiviert – tippen zum Aktivieren</string>
+    <string name="settings_default_reminders_title">Standard-Erinnerungen</string>
+    <string name="settings_default_reminders_body">Neue Abos erinnern standardmäßig 30, 14 und 3 Tage vorher um %1$s Uhr (pro Abo anpassbar).</string>
+    <string name="settings_battery_title">Zuverlässige Erinnerungen</string>
+    <string name="settings_battery_body">Energiesparmodi einzelner Hersteller (z. B. Samsung, Xiaomi) können geplante Erinnerungen verzögern. Wenn Erinnerungen verspätet ankommen, erlaube AboCheck in den Android-Akku-Einstellungen die uneingeschränkte Ausführung.</string>
+    <string name="settings_battery_action">Akku-Einstellungen öffnen</string>
+    <string name="settings_section_appearance">Darstellung</string>
+    <string name="settings_theme_label">Farbschema</string>
+    <string name="settings_theme_system">Systemstandard</string>
+    <string name="settings_theme_light">Hell</string>
+    <string name="settings_theme_dark">Dunkel</string>
+    <string name="settings_dynamic_color_title">Systemfarben (Material You)</string>
+    <string name="settings_dynamic_color_body">Passt die App-Farben an dein Android-Hintergrundbild an. Frist-Warnfarben bleiben unverändert.</string>
+    <string name="settings_section_data">Daten &amp; Datenschutz</string>
+    <string name="settings_offline_title">Lokale Speicherung deiner Abos</string>
+    <string name="settings_offline_body">Deine Abo- und Finanzdaten werden lokal auf diesem Gerät gespeichert und nicht automatisch übertragen – kein Konto, kein Tracking, kein automatisches Cloud-Backup. Nur auf deine ausdrückliche Aktion hin erstellst du ein unverschlüsseltes JSON-Backup am selbst gewählten Speicherort oder nutzt unter „App-Updates“ die standardmäßig deaktivierte Update-Prüfung.</string>
+    <string name="settings_screen_protection_title">Bildschirmschutz</string>
+    <string name="settings_screen_protection_body">Blendet App-Inhalte in der Android-App-Übersicht aus und blockiert Screenshots sowie Bildschirmaufnahmen.</string>
+    <string name="settings_delete_all_title">Alle Daten löschen</string>
+    <string name="settings_delete_all_empty">Keine Daten vorhanden</string>
+    <string name="settings_delete_all_step1_title">Alle Daten löschen?</string>
+    <string name="settings_delete_all_step1_body_zero">Es sind derzeit keine Abos gespeichert. Alle lokalen Einstellungen, Benachrichtigungs-Planungen und Datenbank-Reste werden bereinigt.</string>
+    <string name="settings_delete_all_step1_body_one">1 Abo sowie sämtliche lokalen Einstellungen und Erinnerungen werden dauerhaft von diesem Gerät entfernt.</string>
+    <string name="settings_delete_all_step1_body">Alle %1$d Abos (inkl. pausierter und archivierter Einträge) sowie sämtliche Erinnerungen werden dauerhaft von diesem Gerät entfernt.</string>
+    <string name="settings_delete_all_step2_title">Wirklich alles unwiderruflich löschen?</string>
+    <string name="settings_delete_all_step2_body">Dieser Vorgang kann nicht rückgängig gemacht werden. Alle lokalen Daten und Erinnerungen werden sofort und dauerhaft gelöscht.</string>
+    <string name="settings_delete_all_step2_checkbox">Ich verstehe, dass alle meine Daten endgültig gelöscht werden.</string>
+    <string name="settings_delete_all_step2_confirm">Jetzt alles löschen</string>
+    <string name="settings_section_legal">Rechtliches &amp; Info</string>
+    <string name="settings_legal_notice_title">Rechtlicher Hinweis</string>
+    <string name="settings_privacy_title">Datenschutzhinweis</string>
+    <string name="settings_privacy_body">AboCheck speichert deine Abos und Einstellungen ausschließlich lokal im geschützten internen Speicher deines Android-Geräts. Es gibt keine Nutzerkonten, kein Tracking und kein automatisches Cloud-Backup. Deine Daten werden von der App nicht automatisch übertragen.\n\nManuelles Backup: Nur wenn du selbst „Backup erstellen (JSON)“ wählst, speichert AboCheck eine unverschlüsselte JSON-Datei an dem von dir gewählten Speicherort. Wählst du dafür einen Cloud-Speicher (z. B. Google Drive), gelten für diese Datei die Datenschutzregeln des jeweiligen Anbieters.\n\nApp-Updates &amp; Links: Die automatische Update-Prüfung über GitHub Releases ist standardmäßig deaktiviert und läuft nur, wenn du sie unter „App-Updates“ selbst einschaltest oder manuell nach Updates suchst. Dabei wird technisch bedingt deine IP-Adresse an GitHub übermittelt – es werden keine Abo-, Personen- oder Gerätedaten gesendet. Wenn du einen selbst eingetragenen Kündigungslink öffnest, wechselst du in deinen Browser.</string>
+    <string name="settings_version_label">App-Version</string>
+
+    <!-- Benachrichtigungen -->
+    <string name="notification_channel_deadlines_name">Kündigungserinnerungen</string>
+    <string name="notification_channel_deadlines_description">Erinnert dich rechtzeitig vor deinen eingetragenen Kündigungsterminen.</string>
+    <string name="notification_public_title">Anstehende Kündigungsfrist</string>
+    <string name="notification_public_body">Öffne AboCheck, um deine Vertragsdetails anzusehen.</string>
+    <string name="notification_title_upcoming">Kündigungsfrist: %1$s</string>
+    <string name="notification_body_days">Spätestens am %1$s kündigen (noch %2$d Tage). Tippe für Vertragsdetails.</string>
+    <string name="notification_body_tomorrow">Spätestens morgen (%1$s) kündigen. Tippe für Vertragsdetails.</string>
+    <string name="notification_title_today">Heute kündigen: %1$s</string>
+    <string name="notification_body_today">Heute (%1$s) ist dein eingetragener spätester Kündigungstermin. Prüfe jetzt deinen Vertrag.</string>
+    <string name="notification_big_text_disclaimer">%1$s\n\nHinweis: Orientierung auf Basis deiner Angaben – maßgeblich sind deine Vertragsunterlagen.</string>
+
+    <!-- Rechtliche Hinweise -->
+    <string name="legal_disclaimer_short">Hinweis: Diese Angabe dient zur Orientierung und ersetzt keine Rechtsberatung. Maßgeblich sind immer deine Vertragsunterlagen.</string>
+    <string name="legal_disclaimer">AboCheck berechnet Kostenwerte und sendet Erinnerungen ausschließlich auf Grundlage der von dir eingetragenen Daten. Die App prüft keine Verträge und leistet keine Rechtsberatung. Eine Erinnerung garantiert nicht die rechtzeitige oder wirksame Kündigung – prüfe Fristen und Bedingungen stets direkt in deinen Vertragsunterlagen.</string>
+
+    <!-- Probeabo-Modus (v0.2) -->
+    <string name="editor_type_regular">Reguläres Abo</string>
+    <string name="editor_type_trial">Probeabo</string>
+    <string name="editor_field_price_trial">Folgepreis nach Testphase (€) *</string>
+    <string name="editor_field_price_trial_hint">Zählt während der Testphase mit 0,00 € in deine laufenden Kosten.</string>
+    <string name="editor_field_price_trial_zero_hint">Kostenloses Probeabo ohne automatischen Folgepreis.</string>
+    <string name="editor_field_interval_trial">Intervall nach Testphase *</string>
+    <string name="editor_cost_preview_trial">Aktuell 0,00 € · Danach rechnerisch: %1$s / Monat · %2$s / Jahr</string>
+    <string name="editor_field_deadline_trial">Ende der Testphase / spätestens kündigen</string>
+    <string name="editor_field_deadline_trial_hint">Datum, bis zu dem du kündigen musst, damit kein kostenpflichtiges Abo startet.</string>
+    <string name="editor_trial_quick_days">+%1$d Tage</string>
+    <string name="editor_trial_quick_days_cd">Testphase endet in %1$d Tagen, setzt Datum auf %2$s</string>
+    <string name="editor_trial_reminders_preset_hint">Für Probeabos sind 3 Tage, 1 Tag und Am Tag selbst vorausgewählt.</string>
+    <string name="editor_field_customer_number">Kunden- oder Vertragsnummer</string>
+    <string name="editor_field_customer_number_placeholder">z. B. KD-123456</string>
+    <string name="editor_field_customer_number_hint">Nur Kunden- oder Vertragsnummer – keine Passwörter, PINs oder Bankdaten eintragen.</string>
+    <string name="editor_field_cancellation_email">Kündigungs-E-Mail</string>
+    <string name="editor_field_cancellation_email_placeholder">z. B. kuendigung@anbieter.de</string>
+    <string name="error_customer_number_too_long">Die Kunden- oder Vertragsnummer darf höchstens 64 Zeichen lang sein.</string>
+    <string name="error_customer_number_invalid">Die Kunden- oder Vertragsnummer enthält unzulässige Steuerzeichen.</string>
+    <string name="error_email_invalid">Bitte gib eine gültige E-Mail-Adresse ein.</string>
+
+    <!-- Probeabo-Anzeige (Dashboard, Liste, Detail) -->
+    <string name="trial_badge">Probeabo</string>
+    <string name="trial_current_free">Aktuell 0,00 €</string>
+    <string name="trial_afterwards_price">Danach %1$s %2$s</string>
+    <string name="trial_afterwards_monthly">Danach %1$s / Mon.</string>
+    <string name="dashboard_trials_active_one">1 aktives Probeabo (0,00 € · danach +%1$s / Mon.)</string>
+    <string name="dashboard_trials_active_many">%1$d aktive Probeabos (0,00 € · danach +%2$s / Mon.)</string>
+    <string name="dashboard_trials_active_free_one">1 aktives Probeabo (aktuell 0,00 €)</string>
+    <string name="dashboard_trials_active_free_many">%1$d aktive Probeabos (aktuell 0,00 €)</string>
+    <string name="detail_trial_expired_title">Testphase möglicherweise abgelaufen</string>
+    <string name="detail_trial_expired_body">Prüfe, ob du gekündigt hast oder ob der Vertrag jetzt kostenpflichtig weiterläuft.</string>
+    <string name="detail_action_convert_to_regular">In reguläres Abo umwandeln</string>
+    <string name="snackbar_converted_to_regular">„%1$s“ läuft jetzt als reguläres Abo</string>
+
+    <!-- Offline-Kündigungsvorlage (v0.2) -->
+    <string name="detail_action_prepare_cancellation">Kündigung vorbereiten</string>
+    <string name="cancellation_sheet_title">Kündigung vorbereiten</string>
+    <string name="cancellation_sheet_deadline_subtitle">Frist: %1$s</string>
+    <string name="cancellation_field_recipient">Empfänger-E-Mail (optional)</string>
+    <string name="cancellation_field_customer_number">Kunden- oder Vertragsnummer (optional)</string>
+    <string name="cancellation_field_sender_name">Dein Name (nur für diese Vorlage)</string>
+    <string name="cancellation_field_sender_name_hint">Wird nur lokal für diesen Text genutzt und nicht gespeichert.</string>
+    <string name="cancellation_save_details_checkbox">E-Mail &amp; Vertragsnummer bei diesem Abo speichern</string>
+    <string name="cancellation_field_subject">Betreff</string>
+    <string name="cancellation_field_body">Kündigungstext</string>
+    <string name="cancellation_action_reset">Vorlage zurücksetzen</string>
+    <string name="cancellation_action_open_email">E-Mail öffnen</string>
+    <string name="cancellation_action_copy">Text kopieren</string>
+    <string name="cancellation_action_copied">Kopiert</string>
+    <string name="cancellation_disclaimer">Unverbindliche Formulierungshilfe – keine Rechtsberatung. AboCheck versendet die Kündigung nicht automatisch. Prüfe Kündigungsweg (E-Mail, Kundenkonto, Post) und Fristen in deinen Vertragsunterlagen.</string>
+    <string name="cancellation_sender_placeholder">[Vor- und Nachname]</string>
+    <string name="cancellation_subject_regular">Kündigung meines Vertrags: %1$s</string>
+    <string name="cancellation_subject_regular_with_number">Kündigung meines Vertrags: %1$s (Nr. %2$s)</string>
+    <string name="cancellation_subject_trial">Kündigung meines Probeabos: %1$s</string>
+    <string name="cancellation_subject_trial_with_number">Kündigung meines Probeabos: %1$s (Nr. %2$s)</string>
+    <string name="cancellation_body_regular">Sehr geehrte Damen und Herren,\n\nhiermit kündige ich meinen Vertrag „%1$s“ fristgerecht zum nächstmöglichen Zeitpunkt.%2$s\n\nBitte senden Sie mir eine schriftliche Bestätigung der Kündigung mit Angabe des Beendigungsdatums zu.\n\nMit freundlichen Grüßen\n%3$s</string>
+    <string name="cancellation_body_trial">Sehr geehrte Damen und Herren,\n\nhiermit kündige ich mein Probeabo „%1$s“ fristgerecht zum Ende der Testphase, damit der Vertrag nicht in ein kostenpflichtiges Abonnement übergeht.%2$s\n\nBitte senden Sie mir eine schriftliche Bestätigung der Kündigung zu.\n\nMit freundlichen Grüßen\n%3$s</string>
+    <string name="cancellation_body_contract_line">\nKunden-/Vertragsnummer: %1$s</string>
+    <string name="snackbar_cancellation_copied">Kündigungstext in die Zwischenablage kopiert</string>
+    <string name="error_no_email_app">Keine E-Mail-App gefunden. Nutze „Text kopieren“ und füge den Text manuell ein.</string>
+
+    <!-- Monatlich kündbar -->
+    <string name="monthly_cancellable_badge">Monatlich kündbar</string>
+    <string name="editor_field_monthly_cancellable">Monatlich kündbar</string>
+    <string name="editor_field_monthly_cancellable_hint">Flexibler Vertrag ohne feste Laufzeit – keine Frist-Warnung nötig.</string>
+    <string name="editor_field_deadline_optional">Optionaler Erinnerungstermin</string>
+    <string name="editor_field_deadline_optional_hint">Optional: Trage ein Datum ein, falls du dich z. B. vor der nächsten Verlängerung erinnern lassen möchtest.</string>
+    <string name="editor_reminder_optional_monthly_hint">Für monatlich kündbare Abos sind Erinnerungen optional. Trage oben bei Bedarf ein Datum ein.</string>
+    <string name="dashboard_all_monthly_cancellable_title">Alle Abos monatlich kündbar</string>
+    <string name="dashboard_all_monthly_cancellable_body">Keine festen Kündigungsfristen vorhanden. Du kannst bei jedem Abo jederzeit einen optionalen Erinnerungstermin setzen.</string>
+    <string name="detail_monthly_cancellable_title">Monatlich kündbar</string>
+    <string name="detail_monthly_cancellable_body">Flexibel ohne feste Laufzeit – du erhältst keine Frist-Warnung. Bei Bedarf kannst du trotzdem einen Erinnerungstermin setzen.</string>
+    <string name="detail_monthly_cancellable_action">Erinnerungstermin festlegen</string>
+    <string name="detail_reminder_date_label">Erinnerungstermin</string>
+    <string name="detail_cancellability_label">Kündbarkeit</string>
+    <string name="cancellation_body_monthly_cancellable">Sehr geehrte Damen und Herren,\n\nhiermit kündige ich meinen monatlich kündbaren Vertrag „%1$s“ zum nächstmöglichen Zeitpunkt.%2$s\n\nBitte senden Sie mir eine schriftliche Bestätigung der Kündigung mit Angabe des Beendigungsdatums zu.\n\nMit freundlichen Grüßen\n%3$s</string>
+
+    <!-- In-App-Updater: Dashboard-Banner -->
+    <string name="update_banner_title">Update verfügbar: Version %1$s</string>
+    <string name="update_banner_body">Eine neue Version von AboCheck steht bereit.</string>
+    <string name="update_banner_action">Ansehen</string>
+    <string name="update_banner_dismiss_cd">Update-Hinweis ausblenden</string>
+
+    <!-- In-App-Updater: Einstellungen -->
+    <string name="settings_section_updates">App-Updates</string>
+    <string name="settings_auto_update_title">Automatisch nach Updates suchen</string>
+    <string name="settings_auto_update_body">Optional: Prüft höchstens einmal täglich über GitHub Releases auf neue Versionen (ohne Abo-Daten). Du kannst stattdessen jederzeit unten manuell suchen.</string>
+    <string name="settings_check_update_action">Jetzt nach Updates suchen</string>
+    <string name="settings_update_installed_version">Installierte Version: %1$s</string>
+    <string name="settings_update_status_checking">Suche nach Updates…</string>
+    <string name="settings_update_status_up_to_date">AboCheck ist aktuell (Version %1$s)</string>
+    <string name="settings_update_status_available">Update verfügbar: Version %1$s</string>
+    <string name="settings_update_status_open_details">Details &amp; Aktualisieren</string>
+    <string name="settings_update_status_offline">Keine Internetverbindung. Prüfe deine Verbindung und versuche es später erneut.</string>
+    <string name="settings_update_status_not_configured">Für diese App-Version ist keine Update-Quelle eingerichtet.</string>
+    <string name="settings_update_status_error">Update-Prüfung fehlgeschlagen. Bitte versuche es später erneut.</string>
+
+    <!-- In-App-Updater: Update-Sheet -->
+    <string name="update_sheet_title">Update verfügbar</string>
+    <string name="update_sheet_version_transition">Version %1$s → %2$s</string>
+    <string name="update_sheet_whats_new">Neuerungen</string>
+    <string name="update_sheet_notes_fallback">Verbesserungen und Fehlerbehebungen.</string>
+    <string name="update_sheet_data_safe_hint">Deine gespeicherten Abos bleiben beim Update vollständig erhalten.</string>
+    <string name="update_action_now">Jetzt aktualisieren</string>
+    <string name="update_action_later">Später</string>
+    <string name="update_downloading_title">Update wird heruntergeladen…</string>
+    <string name="update_downloading_progress">%1$d %% (%2$s von %3$s)</string>
+    <string name="update_downloading_bytes_only">%1$s heruntergeladen</string>
+    <string name="update_verifying_title">Update-Datei wird überprüft…</string>
+    <string name="update_permission_title">Installation einmalig erlauben</string>
+    <string name="update_permission_body">Android braucht einmalig deine Erlaubnis, damit AboCheck Updates installieren darf. Tippe auf „Erlauben in Einstellungen“ und aktiviere „Aus dieser Quelle zulassen“. Nach deiner Rückkehr startet die Installation automatisch.</string>
+    <string name="update_permission_action">Erlauben in Einstellungen</string>
+    <string name="update_ready_title">Bereit zur Installation</string>
+    <string name="update_ready_body">Das Update wurde heruntergeladen und erfolgreich überprüft.</string>
+    <string name="update_action_install">Installation starten</string>
+    <string name="update_error_download_title">Download fehlgeschlagen</string>
+    <string name="update_error_download_body">Das Update konnte nicht vollständig heruntergeladen werden. Prüfe deine Internetverbindung und freien Speicherplatz.</string>
+    <string name="update_error_checksum_title">Überprüfung fehlgeschlagen</string>
+    <string name="update_error_checksum_body">Die heruntergeladene Datei stimmt nicht mit der erwarteten Prüfsumme oder Signatur überein und wurde aus Sicherheitsgründen verworfen.</string>
+    <string name="update_error_installer_unavailable">Der Android-Installationsdialog konnte nicht geöffnet werden.</string>
+
+    <!-- Backup & Wiederherstellung (JSON) -->
+    <string name="settings_backup_create_title">Backup erstellen (JSON)</string>
+    <string name="settings_backup_create_body_one">Sichert 1 Abo (inkl. Archiv) als JSON-Datei.</string>
+    <string name="settings_backup_create_body_many">Sichert alle %1$d Abos (inkl. Archiv) als JSON-Datei.</string>
+    <string name="settings_backup_create_empty">Keine Abos zum Sichern vorhanden</string>
+    <string name="settings_backup_export_dialog_title">Backup unverschlüsselt speichern?</string>
+    <string name="settings_backup_export_dialog_body_one">Die Backup-Datei enthält dein Abo (inkl. Preis, Vertragsnummer und Notizen) unverschlüsselt im Klartext (JSON). Bewahre die Datei sicher auf und teile sie nicht ungeschützt.</string>
+    <string name="settings_backup_export_dialog_body_many">Die Backup-Datei enthält alle %1$d Abos (inkl. Preisen, Vertragsnummern und Notizen) unverschlüsselt im Klartext (JSON). Bewahre die Datei sicher auf und teile sie nicht ungeschützt.</string>
+    <string name="settings_backup_choose_location">Speicherort wählen</string>
+    <string name="snackbar_backup_saved_one">Backup mit 1 Abo gespeichert</string>
+    <string name="snackbar_backup_saved_many">Backup mit %1$d Abos gespeichert</string>
+    <string name="error_backup_export_failed">Backup konnte nicht gespeichert werden. Prüfe den Speicherort und versuche es erneut.</string>
+
+    <string name="settings_backup_restore_title">Backup wiederherstellen</string>
+    <string name="settings_backup_restore_body">Lädt gesicherte Abos aus einer AboCheck-Backup-Datei.</string>
+    <string name="settings_backup_restore_dialog_title">Backup wiederherstellen?</string>
+    <string name="settings_backup_restore_preview_one">Backup vom %1$s mit 1 Abo gefunden.</string>
+    <string name="settings_backup_restore_preview_many">Backup vom %1$s mit %2$d Abos gefunden.</string>
+    <string name="settings_backup_restore_mode_merge_title">Zusammenführen (empfohlen)</string>
+    <string name="settings_backup_restore_mode_merge_body">Fügt neue Abos hinzu und behält bestehende Einträge (doppelte werden übersprungen).</string>
+    <string name="settings_backup_restore_mode_replace_title">Alle bestehenden ersetzen</string>
+    <string name="settings_backup_restore_mode_replace_body_one">Löscht dein aktuelles Abo auf diesem Gerät und ersetzt es durch das Backup.</string>
+    <string name="settings_backup_restore_mode_replace_body_many">Löscht alle %1$d aktuellen Abos auf diesem Gerät und ersetzt sie durch das Backup.</string>
+    <string name="settings_backup_restore_replace_warning">Achtung: Alle derzeit gespeicherten Abos und Erinnerungen werden unwiderruflich überschrieben.</string>
+    <string name="settings_backup_restore_confirm_merge">Wiederherstellen</string>
+    <string name="settings_backup_restore_confirm_replace">Alle ersetzen</string>
+
+    <string name="snackbar_backup_restored_one">1 Abo wiederhergestellt</string>
+    <string name="snackbar_backup_restored_many">%1$d Abos wiederhergestellt</string>
+    <string name="snackbar_backup_merged_added_one">1 Abo hinzugefügt</string>
+    <string name="snackbar_backup_merged_added_many">%1$d Abos hinzugefügt</string>
+    <string name="snackbar_backup_merged_mixed">%1$d neu hinzugefügt, %2$d bereits vorhanden</string>
+    <string name="snackbar_backup_merged_all_existing">Alle %1$d Abos sind bereits vorhanden</string>
+
+    <string name="error_backup_import_title">Backup konnte nicht geladen werden</string>
+    <string name="error_backup_invalid_format">Diese Datei ist kein gültiges AboCheck-Backup. Deine bestehenden Daten wurden nicht verändert.</string>
+    <string name="error_backup_file_too_large">Die ausgewählte Datei ist zu groß für ein AboCheck-Backup. Deine bestehenden Daten wurden nicht verändert.</string>
+    <string name="error_backup_unsupported_version">Dieses Backup stammt aus einer neueren Version von AboCheck. Aktualisiere zuerst die App, um es einzuspielen.</string>
+    <string name="error_backup_corrupted_data">Die Backup-Datei enthält fehlerhafte Einträge und wurde nicht eingespielt. Deine bestehenden Daten wurden nicht verändert.</string>
+    <string name="error_backup_empty_file">Diese Backup-Datei enthält keine Abos.</string>
+
+    <!-- Test-Benachrichtigung -->
+    <string name="settings_test_notification_title">Test-Erinnerung senden</string>
+    <string name="settings_test_notification_body">Sendet sofort eine Beispiel-Benachrichtigung über den Erinnerungskanal.</string>
+    <string name="settings_test_notification_disabled_hint">Benachrichtigungen sind deaktiviert – tippen zum Aktivieren.</string>
+    <string name="notification_test_title">Test-Erinnerung von AboCheck</string>
+    <string name="notification_test_body">Super – deine Kündigungserinnerungen funktionieren auf diesem Gerät.</string>
+    <string name="snackbar_test_notification_sent">Test-Erinnerung gesendet</string>
+    <string name="snackbar_test_notification_disabled">Benachrichtigungen sind deaktiviert. Aktiviere sie in den Android-Einstellungen.</string>
+</resources>

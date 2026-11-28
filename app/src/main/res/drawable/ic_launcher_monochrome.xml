@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!--
+        Einfarbiges Material-You-Icon (Android 13+ Themed Icons) im sicheren 66x66-dp-Zentrum.
+        Präzise Linien-Silhouette mit klarer Trennung von Karte und Häkchen-Badge.
+    -->
+
+    <!-- Karten-Kontur mit Aussparung für das Check-Badge unten rechts -->
+    <path
+        android:pathData="M72,48.5 V39 A7,7 0 0,0 65,32 H36 A7,7 0 0,0 29,39 V66 A7,7 0 0,0 36,73 H49.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.8" />
+
+    <!-- Kalender-Kopfzeile -->
+    <path
+        android:pathData="M30,43 H71"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2" />
+
+    <!-- Zwei symmetrische Kalender-Pins oben -->
+    <path
+        android:pathData="M42,27.5 V34.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.8" />
+    <path
+        android:pathData="M59,27.5 V34.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.8" />
+
+    <!-- Zwei stilisierte Vertragszeilen -->
+    <path
+        android:pathData="M36.5,52 H51.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.4" />
+    <path
+        android:pathData="M36.5,61 H47"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.4" />
+
+    <!-- Check-Badge-Kreis -->
+    <path
+        android:pathData="M66,53 A12,12 0 1,0 66,77 A12,12 0 1,0 66,53 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.6" />
+
+    <!-- Check-Häkchen -->
+    <path
+        android:pathData="M61,65.2 L64.4,68.6 L71.2,61.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.6" />
+</vector>
