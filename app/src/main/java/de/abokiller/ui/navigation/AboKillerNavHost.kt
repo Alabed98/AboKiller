@@ -87,6 +87,8 @@ fun AboKillerNavHost(
     hasAnySubscriptions: Boolean,
     pendingDeepLinkSubscriptionId: StateFlow<Long?>,
     onConsumeDeepLink: () -> Unit,
+    pendingSystemMessage: String? = null,
+    onConsumeSystemMessage: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val navController = rememberNavController()
@@ -97,6 +99,16 @@ fun AboKillerNavHost(
     val useNavigationRail = LocalConfiguration.current.screenWidthDp >= 600
 
     val pendingSubscriptionId by pendingDeepLinkSubscriptionId.collectAsStateWithLifecycle()
+
+    LaunchedEffect(pendingSystemMessage) {
+        val message = pendingSystemMessage ?: return@LaunchedEffect
+        onConsumeSystemMessage()
+        snackbarHostState.currentSnackbarData?.dismiss()
+        snackbarHostState.showSnackbar(
+            message = message,
+            duration = SnackbarDuration.Long,
+        )
+    }
 
     // Synthetischer Back-Stack [Dashboard -> Detail(id)] für Notification-Deep-Links
     LaunchedEffect(pendingSubscriptionId) {

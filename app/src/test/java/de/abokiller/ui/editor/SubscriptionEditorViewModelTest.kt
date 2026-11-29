@@ -5,6 +5,7 @@ import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
 import de.abokiller.data.export.BackupImportMode
 import de.abokiller.data.export.BackupImportResult
+import de.abokiller.domain.model.AppLockTimeout
 import de.abokiller.domain.model.BillingInterval
 import de.abokiller.domain.model.Subscription
 import de.abokiller.domain.model.SubscriptionCategory
@@ -299,6 +300,15 @@ class SubscriptionEditorViewModelTest {
         override suspend fun setScreenProtectionEnabled(enabled: Boolean) {
             state.value = state.value.copy(screenProtectionEnabled = enabled)
         }
+
+        override suspend fun setAppLockEnabled(enabled: Boolean) {
+            state.value = state.value.copy(appLockEnabled = enabled)
+        }
+
+        override suspend fun setAppLockTimeout(timeout: AppLockTimeout) {
+            state.value = state.value.copy(appLockTimeout = timeout)
+        }
+
         override suspend fun resetAll() {
             state.value = UserPreferences()
         }

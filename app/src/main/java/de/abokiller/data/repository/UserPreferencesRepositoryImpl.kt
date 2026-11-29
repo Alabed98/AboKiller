@@ -1,6 +1,7 @@
 package de.abokiller.data.repository
 
 import de.abokiller.data.local.preferences.UserPreferencesDataStore
+import de.abokiller.domain.model.AppLockTimeout
 import de.abokiller.domain.model.ThemeMode
 import de.abokiller.domain.model.UserPreferences
 import de.abokiller.domain.repository.UserPreferencesRepository
@@ -62,6 +63,14 @@ class UserPreferencesRepositoryImpl @Inject constructor(
 
     override suspend fun setScreenProtectionEnabled(enabled: Boolean) {
         dataStore.setScreenProtectionEnabled(enabled)
+    }
+
+    override suspend fun setAppLockEnabled(enabled: Boolean) {
+        dataStore.setAppLockEnabled(enabled)
+    }
+
+    override suspend fun setAppLockTimeout(timeout: AppLockTimeout) {
+        dataStore.setAppLockTimeout(timeout)
     }
 
     override suspend fun resetAll() {

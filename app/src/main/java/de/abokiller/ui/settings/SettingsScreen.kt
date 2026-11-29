@@ -4,6 +4,7 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,12 +27,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BatteryAlert
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.NotificationAdd
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.TableChart
 import androidx.compose.material.icons.outlined.UploadFile
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.AlertDialog
@@ -66,10 +69,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -79,11 +85,16 @@ import de.abokiller.BuildConfig
 import de.abokiller.R
 import de.abokiller.data.export.BackupError
 import de.abokiller.data.export.BackupImportMode
+import de.abokiller.domain.model.AppLockTimeout
 import de.abokiller.domain.model.ThemeMode
+import de.abokiller.security.AuthResult
+import de.abokiller.security.DeviceAuthAvailability
+import de.abokiller.security.LocalAppLockSuppressor
 import de.abokiller.ui.components.DateFormatter
 import de.abokiller.ui.components.DestructiveConfirmDialog
 import de.abokiller.ui.components.UpdateSheet
 import de.abokiller.ui.navigation.SystemIntents
+import de.abokiller.ui.navigation.SystemIntents.findActivity
 import de.abokiller.ui.theme.AboKillerTheme
 import de.abokiller.update.UpdateCheckStatus
 import java.time.ZoneId
@@ -98,6 +109,7 @@ fun SettingsScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val suppressNextBackgroundLock = LocalAppLockSuppressor.current
     val spacing = AboKillerTheme.spacing
     val horizontalPadding = if (LocalConfiguration.current.screenWidthDp >= 600) {
         spacing.screenHorizontalExpanded
@@ -108,6 +120,9 @@ fun SettingsScreen(
     var notificationsEnabled by remember {
         mutableStateOf(SystemIntents.isNotificationPermissionGranted(context))
     }
+    var deviceAuthAvailability by remember {
+        mutableStateOf(viewModel.checkDeviceAuthAvailability(context))
+    }
     var requestedInSession by rememberSaveable { mutableStateOf(false) }
     var pendingTestNotificationAfterGrant by remember { mutableStateOf(false) }
 
@@ -115,6 +130,7 @@ fun SettingsScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 notificationsEnabled = SystemIntents.isNotificationPermissionGranted(context)
+                deviceAuthAvailability = viewModel.checkDeviceAuthAvailability(context)
                 viewModel.onResumeCheckInstallPermission(context)
             }
         }
@@ -164,12 +180,31 @@ fun SettingsScreen(
         }
     }
 
-    var showExportTransparencyDialog by remember { mutableStateOf(false) }
+    val createCsvDocumentLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv"),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        viewModel.exportCsv(uri) { result ->
+            result.onSuccess { count ->
+                val message = if (count == 1) {
+                    context.getString(R.string.snackbar_csv_saved_one)
+                } else {
+                    context.getString(R.string.snackbar_csv_saved_many, count)
+                }
+                onShowSnackbar(message)
+            }.onFailure {
+                onShowSnackbar(context.getString(R.string.error_csv_export_failed))
+            }
+        }
+    }
+
+    var showExportTransparencyDialog by rememberSaveable { mutableStateOf(false) }
+    var showCsvExportTransparencyDialog by rememberSaveable { mutableStateOf(false) }
     var selectedImportMode by remember { mutableStateOf(BackupImportMode.MERGE) }
     var deleteStep by remember { mutableStateOf(0) } // 0 = zu, 1 = Schritt 1, 2 = Schritt 2
     var deleteConfirmedCheckbox by remember { mutableStateOf(false) }
-    var showLegalDialog by remember { mutableStateOf(false) }
-    var showPrivacyDialog by remember { mutableStateOf(false) }
+    var showLegalDialog by rememberSaveable { mutableStateOf(false) }
+    var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -201,6 +236,7 @@ fun SettingsScreen(
                         .heightIn(min = spacing.minTouchTarget)
                         .clickable(role = Role.Button) {
                             if (notificationsEnabled) {
+                                suppressNextBackgroundLock()
                                 SystemIntents.openNotificationSettings(context)
                             } else if (canRequestRuntime && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                 pendingTestNotificationAfterGrant = false
@@ -210,6 +246,7 @@ fun SettingsScreen(
                                     Manifest.permission.POST_NOTIFICATIONS,
                                 )
                             } else {
+                                suppressNextBackgroundLock()
                                 SystemIntents.openNotificationSettings(context)
                             }
                         }
@@ -282,6 +319,7 @@ fun SettingsScreen(
                                 onShowSnackbar(
                                     context.getString(R.string.snackbar_test_notification_disabled),
                                 )
+                                suppressNextBackgroundLock()
                                 SystemIntents.openNotificationSettings(context)
                             }
                         }
@@ -370,7 +408,10 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     OutlinedButton(
-                        onClick = { SystemIntents.openAppDetailsSettings(context) },
+                        onClick = {
+                            suppressNextBackgroundLock()
+                            SystemIntents.openAppDetailsSettings(context)
+                        },
                         modifier = Modifier.heightIn(min = spacing.minTouchTarget),
                     ) {
                         Text(text = stringResource(R.string.settings_battery_action))
@@ -479,6 +520,214 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.outlineVariant,
                 )
 
+                // App-Sperre (Biometrie / Geräte-PIN via AndroidX BiometricPrompt)
+                val isDeviceAuthAvailable = deviceAuthAvailability == DeviceAuthAvailability.AVAILABLE
+                val appLockChecked = isDeviceAuthAvailable && uiState.preferences.appLockEnabled
+                val appLockSubtitle = when (deviceAuthAvailability) {
+                    DeviceAuthAvailability.AVAILABLE ->
+                        stringResource(R.string.settings_app_lock_body)
+                    DeviceAuthAvailability.NOT_ENROLLED ->
+                        stringResource(R.string.settings_app_lock_not_enrolled_body)
+                    DeviceAuthAvailability.HW_UNAVAILABLE ->
+                        stringResource(R.string.settings_app_lock_hw_unavailable_body)
+                    DeviceAuthAvailability.UNSUPPORTED ->
+                        stringResource(R.string.settings_app_lock_unsupported_body)
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = spacing.minTouchTarget)
+                        .toggleable(
+                            value = appLockChecked,
+                            enabled = isDeviceAuthAvailable,
+                            role = Role.Switch,
+                            onValueChange = { targetEnabled ->
+                                val activity = context.findActivity() as? FragmentActivity
+                                if (activity == null) {
+                                    onShowSnackbar(
+                                        context.getString(R.string.snackbar_app_lock_auth_failed),
+                                    )
+                                    return@toggleable
+                                }
+                                val title = context.getString(
+                                    if (targetEnabled) {
+                                        R.string.biometric_prompt_enable_title
+                                    } else {
+                                        R.string.biometric_prompt_disable_title
+                                    },
+                                )
+                                val subtitle = context.getString(
+                                    if (targetEnabled) {
+                                        R.string.biometric_prompt_enable_subtitle
+                                    } else {
+                                        R.string.biometric_prompt_disable_subtitle
+                                    },
+                                )
+                                suppressNextBackgroundLock()
+                                viewModel.authenticateAppLockToggle(
+                                    activity = activity,
+                                    title = title,
+                                    subtitle = subtitle,
+                                ) { authResult ->
+                                    when (authResult) {
+                                        AuthResult.Success -> {
+                                            viewModel.setAppLockEnabled(targetEnabled)
+                                            onShowSnackbar(
+                                                context.getString(
+                                                    if (targetEnabled) {
+                                                        R.string.snackbar_app_lock_enabled
+                                                    } else {
+                                                        R.string.snackbar_app_lock_disabled
+                                                    },
+                                                ),
+                                            )
+                                        }
+
+                                        AuthResult.Cancelled -> Unit
+
+                                        AuthResult.Lockout -> {
+                                            onShowSnackbar(
+                                                context.getString(R.string.app_lock_error_lockout),
+                                            )
+                                        }
+
+                                        AuthResult.LockoutPermanent -> {
+                                            onShowSnackbar(
+                                                context.getString(
+                                                    R.string.app_lock_error_lockout_permanent,
+                                                ),
+                                            )
+                                        }
+
+                                        AuthResult.Error -> {
+                                            onShowSnackbar(
+                                                context.getString(
+                                                    R.string.snackbar_app_lock_auth_failed,
+                                                ),
+                                            )
+                                        }
+                                    }
+                                }
+                            },
+                        )
+                        .padding(spacing.cardPadding),
+                    horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Fingerprint,
+                        contentDescription = null,
+                        tint = when {
+                            !isDeviceAuthAvailable ->
+                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                            appLockChecked -> MaterialTheme.colorScheme.primary
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                    )
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(spacing.xxs),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_app_lock_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = if (isDeviceAuthAvailable) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                            },
+                        )
+                        Text(
+                            text = appLockSubtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = appLockChecked,
+                        onCheckedChange = null,
+                        enabled = isDeviceAuthAvailable,
+                    )
+                }
+
+                if (deviceAuthAvailability == DeviceAuthAvailability.NOT_ENROLLED) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = spacing.cardPadding,
+                                end = spacing.cardPadding,
+                                bottom = spacing.cardPadding,
+                            ),
+                    ) {
+                        OutlinedButton(
+                            onClick = {
+                                suppressNextBackgroundLock()
+                                SystemIntents.openSecuritySettings(context)
+                            },
+                            modifier = Modifier.heightIn(min = spacing.minTouchTarget),
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    R.string.settings_app_lock_open_security_settings,
+                                ),
+                            )
+                        }
+                    }
+                }
+
+                AnimatedVisibility(visible = appLockChecked) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(
+                                start = spacing.cardPadding,
+                                end = spacing.cardPadding,
+                                bottom = spacing.cardPadding,
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(spacing.xs),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_app_lock_timeout_label),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_app_lock_timeout_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        FlowRow(
+                            modifier = Modifier.selectableGroup(),
+                            horizontalArrangement = Arrangement.spacedBy(spacing.xs),
+                            verticalArrangement = Arrangement.spacedBy(spacing.xs),
+                        ) {
+                            AppLockTimeout.entries.forEach { timeout ->
+                                val labelRes = when (timeout) {
+                                    AppLockTimeout.IMMEDIATE ->
+                                        R.string.settings_app_lock_timeout_immediate
+                                    AppLockTimeout.ONE_MINUTE ->
+                                        R.string.settings_app_lock_timeout_1_min
+                                    AppLockTimeout.FIVE_MINUTES ->
+                                        R.string.settings_app_lock_timeout_5_min
+                                }
+                                FilterChip(
+                                    selected = uiState.preferences.appLockTimeout == timeout,
+                                    onClick = { viewModel.setAppLockTimeout(timeout) },
+                                    label = { Text(text = stringResource(labelRes)) },
+                                    modifier = Modifier.semantics { role = Role.RadioButton },
+                                )
+                            }
+                        }
+                    }
+                }
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = spacing.cardPadding),
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                )
+
                 // Bildschirmschutz (FLAG_SECURE: Recents-Schutz & Blockieren von Screenshots/Aufnahmen)
                 Row(
                     modifier = Modifier
@@ -529,7 +778,9 @@ fun SettingsScreen(
                 )
 
                 // Backup erstellen (JSON via SAF)
-                val canExportBackup = uiState.totalSubscriptionCount > 0 && !uiState.isBackupBusy
+                val canExportBackup = uiState.totalSubscriptionCount > 0 &&
+                    !uiState.isBackupBusy &&
+                    !uiState.isCsvExportBusy
                 val exportSubtitle = when (uiState.totalSubscriptionCount) {
                     0 -> stringResource(R.string.settings_backup_create_empty)
                     1 -> stringResource(R.string.settings_backup_create_body_one)
@@ -588,13 +839,14 @@ fun SettingsScreen(
                 )
 
                 // Backup wiederherstellen (JSON via SAF)
-                val canRestoreBackup = !uiState.isBackupBusy
+                val canRestoreBackup = !uiState.isBackupBusy && !uiState.isCsvExportBusy
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = spacing.minTouchTarget)
                         .clickable(enabled = canRestoreBackup, role = Role.Button) {
                             selectedImportMode = BackupImportMode.MERGE
+                            suppressNextBackgroundLock()
                             openBackupDocumentLauncher.launch(
                                 arrayOf(
                                     "application/json",
@@ -634,7 +886,73 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.outlineVariant,
                 )
 
-                val canDeleteAll = !uiState.isDeletingAll && !uiState.isBackupBusy
+                // Als CSV exportieren (Excel via SAF)
+                val canExportCsv = uiState.totalSubscriptionCount > 0 &&
+                    !uiState.isBackupBusy &&
+                    !uiState.isCsvExportBusy
+                val csvExportSubtitle = when (uiState.totalSubscriptionCount) {
+                    0 -> stringResource(R.string.settings_csv_export_empty)
+                    1 -> stringResource(R.string.settings_csv_export_body_one)
+                    else -> stringResource(
+                        R.string.settings_csv_export_body_many,
+                        uiState.totalSubscriptionCount,
+                    )
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = spacing.minTouchTarget)
+                        .clickable(enabled = canExportCsv, role = Role.Button) {
+                            showCsvExportTransparencyDialog = true
+                        }
+                        .padding(spacing.cardPadding),
+                    horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.TableChart,
+                        contentDescription = null,
+                        tint = if (canExportCsv) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                        },
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_csv_export_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = if (canExportCsv) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                            },
+                        )
+                        Text(
+                            text = csvExportSubtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (uiState.isCsvExportBusy) {
+                        val csvLoadingDescription = stringResource(R.string.cd_csv_export_loading)
+                        CircularProgressIndicator(
+                            modifier = Modifier
+                                .size(20.dp)
+                                .semantics { contentDescription = csvLoadingDescription },
+                            strokeWidth = 2.dp,
+                        )
+                    }
+                }
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = spacing.cardPadding),
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                )
+
+                val canDeleteAll = !uiState.isDeletingAll &&
+                    !uiState.isBackupBusy &&
+                    !uiState.isCsvExportBusy
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -863,11 +1181,23 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { showExportTransparencyDialog = false },
             title = { Text(text = stringResource(R.string.settings_backup_export_dialog_title)) },
-            text = { Text(text = bodyText) },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    Text(
+                        text = bodyText,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            },
             confirmButton = {
                 Button(
                     onClick = {
                         showExportTransparencyDialog = false
+                        suppressNextBackgroundLock()
                         createBackupDocumentLauncher.launch(viewModel.buildSuggestedBackupFileName())
                     },
                     modifier = Modifier.heightIn(min = spacing.minTouchTarget),
@@ -878,6 +1208,54 @@ fun SettingsScreen(
             dismissButton = {
                 TextButton(
                     onClick = { showExportTransparencyDialog = false },
+                    modifier = Modifier.heightIn(min = spacing.minTouchTarget),
+                ) {
+                    Text(text = stringResource(R.string.action_cancel))
+                }
+            },
+        )
+    }
+
+    // CSV-Export Transparenz-Dialog vor SAF-Speicherort-Auswahl
+    if (showCsvExportTransparencyDialog) {
+        val bodyText = if (uiState.totalSubscriptionCount == 1) {
+            stringResource(R.string.settings_csv_export_dialog_body_one)
+        } else {
+            stringResource(
+                R.string.settings_csv_export_dialog_body_many,
+                uiState.totalSubscriptionCount,
+            )
+        }
+        AlertDialog(
+            onDismissRequest = { showCsvExportTransparencyDialog = false },
+            title = { Text(text = stringResource(R.string.settings_csv_export_dialog_title)) },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    Text(
+                        text = bodyText,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showCsvExportTransparencyDialog = false
+                        suppressNextBackgroundLock()
+                        createCsvDocumentLauncher.launch(viewModel.buildSuggestedCsvFileName())
+                    },
+                    modifier = Modifier.heightIn(min = spacing.minTouchTarget),
+                ) {
+                    Text(text = stringResource(R.string.settings_csv_choose_location))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showCsvExportTransparencyDialog = false },
                     modifier = Modifier.heightIn(min = spacing.minTouchTarget),
                 ) {
                     Text(text = stringResource(R.string.action_cancel))
@@ -1112,7 +1490,10 @@ fun SettingsScreen(
             state = sheetState,
             onStartDownload = viewModel::startUpdateDownload,
             onCancelDownload = viewModel::cancelUpdateDownload,
-            onOpenInstallPermissionSettings = { viewModel.openUnknownSourcesSettings(context) },
+            onOpenInstallPermissionSettings = {
+                suppressNextBackgroundLock()
+                viewModel.openUnknownSourcesSettings(context)
+            },
             onTriggerInstall = { viewModel.launchUpdateInstall(context) },
             onLaterClick = {
                 viewModel.dismissUpdateSheet()

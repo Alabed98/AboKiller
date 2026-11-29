@@ -254,7 +254,7 @@
     <string name="settings_dynamic_color_body">Passt die App-Farben an dein Android-Hintergrundbild an. Frist-Warnfarben bleiben unverändert.</string>
     <string name="settings_section_data">Daten &amp; Datenschutz</string>
     <string name="settings_offline_title">Lokale Speicherung deiner Abos</string>
-    <string name="settings_offline_body">Deine Abo- und Finanzdaten werden lokal auf diesem Gerät gespeichert und nicht automatisch übertragen – kein Konto, kein Tracking, kein automatisches Cloud-Backup. Nur auf deine ausdrückliche Aktion hin erstellst du ein unverschlüsseltes JSON-Backup am selbst gewählten Speicherort oder nutzt unter „App-Updates“ die standardmäßig deaktivierte Update-Prüfung.</string>
+    <string name="settings_offline_body">Deine Abo- und Finanzdaten werden lokal auf diesem Gerät gespeichert und nicht automatisch übertragen – kein Konto, kein Tracking, kein automatisches Cloud-Backup. Nur auf deine ausdrückliche Aktion hin erstellst du ein unverschlüsseltes JSON-Backup oder einen CSV-Export am selbst gewählten Speicherort oder nutzt unter „App-Updates“ die standardmäßig deaktivierte Update-Prüfung.</string>
     <string name="settings_screen_protection_title">Bildschirmschutz</string>
     <string name="settings_screen_protection_body">Blendet App-Inhalte in der Android-App-Übersicht aus und blockiert Screenshots sowie Bildschirmaufnahmen.</string>
     <string name="settings_delete_all_title">Alle Daten löschen</string>
@@ -270,7 +270,7 @@
     <string name="settings_section_legal">Rechtliches &amp; Info</string>
     <string name="settings_legal_notice_title">Rechtlicher Hinweis</string>
     <string name="settings_privacy_title">Datenschutzhinweis</string>
-    <string name="settings_privacy_body">AboCheck speichert deine Abos und Einstellungen ausschließlich lokal im geschützten internen Speicher deines Android-Geräts. Es gibt keine Nutzerkonten, kein Tracking und kein automatisches Cloud-Backup. Deine Daten werden von der App nicht automatisch übertragen.\n\nManuelles Backup: Nur wenn du selbst „Backup erstellen (JSON)“ wählst, speichert AboCheck eine unverschlüsselte JSON-Datei an dem von dir gewählten Speicherort. Wählst du dafür einen Cloud-Speicher (z. B. Google Drive), gelten für diese Datei die Datenschutzregeln des jeweiligen Anbieters.\n\nApp-Updates &amp; Links: Die automatische Update-Prüfung über GitHub Releases ist standardmäßig deaktiviert und läuft nur, wenn du sie unter „App-Updates“ selbst einschaltest oder manuell nach Updates suchst. Dabei wird technisch bedingt deine IP-Adresse an GitHub übermittelt – es werden keine Abo-, Personen- oder Gerätedaten gesendet. Wenn du einen selbst eingetragenen Kündigungslink öffnest, wechselst du in deinen Browser.</string>
+    <string name="settings_privacy_body">AboCheck speichert deine Abos und Einstellungen ausschließlich lokal im geschützten internen Speicher deines Android-Geräts. Es gibt keine Nutzerkonten, kein Tracking und kein automatisches Cloud-Backup. Deine Daten werden von der App nicht automatisch übertragen.\n\nManuelles Backup &amp; CSV-Export: Nur wenn du selbst „Backup erstellen (JSON)“ oder „Als CSV exportieren (Excel)“ wählst, speichert AboCheck eine unverschlüsselte Datei an dem von dir gewählten Speicherort. Wählst du dafür einen Cloud-Speicher (z. B. Google Drive), gelten für diese Datei die Datenschutzregeln des jeweiligen Anbieters.\n\nApp-Sperre: Falls du die App-Sperre aktivierst, nutzt AboCheck ausschließlich die Android-Systemabfrage für Biometrie und Displaysperre. AboCheck erhält und speichert keine Fingerabdruck-, Gesichts- oder PIN-Daten.\n\nApp-Updates &amp; Links: Die automatische Update-Prüfung über GitHub Releases ist standardmäßig deaktiviert und läuft nur, wenn du sie unter „App-Updates“ selbst einschaltest oder manuell nach Updates suchst. Dabei wird technisch bedingt deine IP-Adresse an GitHub übermittelt – es werden keine Abo-, Personen- oder Gerätedaten gesendet. Wenn du einen selbst eingetragenen Kündigungslink öffnest, wechselst du in deinen Browser.</string>
     <string name="settings_version_label">App-Version</string>
 
     <!-- Benachrichtigungen -->
@@ -414,8 +414,8 @@
 
     <!-- Backup & Wiederherstellung (JSON) -->
     <string name="settings_backup_create_title">Backup erstellen (JSON)</string>
-    <string name="settings_backup_create_body_one">Sichert 1 Abo (inkl. Archiv) als JSON-Datei.</string>
-    <string name="settings_backup_create_body_many">Sichert alle %1$d Abos (inkl. Archiv) als JSON-Datei.</string>
+    <string name="settings_backup_create_body_one">Sichert 1 Abo (inkl. Archiv) zum Wiederherstellen in AboCheck.</string>
+    <string name="settings_backup_create_body_many">Sichert alle %1$d Abos (inkl. Archiv) zum Wiederherstellen in AboCheck.</string>
     <string name="settings_backup_create_empty">Keine Abos zum Sichern vorhanden</string>
     <string name="settings_backup_export_dialog_title">Backup unverschlüsselt speichern?</string>
     <string name="settings_backup_export_dialog_body_one">Die Backup-Datei enthält dein Abo (inkl. Preis, Vertragsnummer und Notizen) unverschlüsselt im Klartext (JSON). Bewahre die Datei sicher auf und teile sie nicht ungeschützt.</string>
@@ -426,7 +426,7 @@
     <string name="error_backup_export_failed">Backup konnte nicht gespeichert werden. Prüfe den Speicherort und versuche es erneut.</string>
 
     <string name="settings_backup_restore_title">Backup wiederherstellen</string>
-    <string name="settings_backup_restore_body">Lädt gesicherte Abos aus einer AboCheck-Backup-Datei.</string>
+    <string name="settings_backup_restore_body">Lädt gesicherte Abos aus einer AboCheck-Backup-Datei (JSON).</string>
     <string name="settings_backup_restore_dialog_title">Backup wiederherstellen?</string>
     <string name="settings_backup_restore_preview_one">Backup vom %1$s mit 1 Abo gefunden.</string>
     <string name="settings_backup_restore_preview_many">Backup vom %1$s mit %2$d Abos gefunden.</string>
@@ -461,4 +461,49 @@
     <string name="notification_test_body">Super – deine Kündigungserinnerungen funktionieren auf diesem Gerät.</string>
     <string name="snackbar_test_notification_sent">Test-Erinnerung gesendet</string>
     <string name="snackbar_test_notification_disabled">Benachrichtigungen sind deaktiviert. Aktiviere sie in den Android-Einstellungen.</string>
+
+    <!-- App-Sperre (Biometrie / Geräte-PIN) -->
+    <string name="settings_app_lock_title">App-Sperre</string>
+    <string name="settings_app_lock_body">Schützt AboCheck mit Fingerabdruck, Gesicht oder deiner Geräte-PIN.</string>
+    <string name="settings_app_lock_not_enrolled_body">Richte zuerst eine Displaysperre (Fingerabdruck, PIN oder Muster) in den Android-Einstellungen ein.</string>
+    <string name="settings_app_lock_open_security_settings">Sicherheitseinstellungen öffnen</string>
+    <string name="settings_app_lock_hw_unavailable_body">Die Geräteauthentifizierung ist derzeit nicht verfügbar. Bitte versuche es später erneut.</string>
+    <string name="settings_app_lock_unsupported_body">Auf diesem Gerät wird die App-Sperre nicht unterstützt.</string>
+    <string name="settings_app_lock_timeout_label">Automatisch sperren</string>
+    <string name="settings_app_lock_timeout_hint">Sperrt beim Wechsel in eine andere App. Nach einem Neustart ist AboCheck immer sofort gesperrt.</string>
+    <string name="settings_app_lock_timeout_immediate">Sofort</string>
+    <string name="settings_app_lock_timeout_1_min">Nach 1 Minute</string>
+    <string name="settings_app_lock_timeout_5_min">Nach 5 Minuten</string>
+    <string name="biometric_prompt_enable_title">App-Sperre aktivieren</string>
+    <string name="biometric_prompt_enable_subtitle">Bestätige deine Identität, um AboCheck zu schützen.</string>
+    <string name="biometric_prompt_disable_title">App-Sperre deaktivieren</string>
+    <string name="biometric_prompt_disable_subtitle">Bestätige deine Identität, um die App-Sperre auszuschalten.</string>
+    <string name="biometric_prompt_unlock_title">AboCheck entsperren</string>
+    <string name="biometric_prompt_unlock_subtitle">Bestätige mit Fingerabdruck, Gesicht oder Geräte-PIN.</string>
+    <string name="snackbar_app_lock_enabled">App-Sperre aktiviert</string>
+    <string name="snackbar_app_lock_disabled">App-Sperre deaktiviert</string>
+    <string name="snackbar_app_lock_auth_failed">Bestätigung fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="snackbar_app_lock_disabled_no_device_lock">App-Sperre wurde deaktiviert, weil auf diesem Gerät keine Displaysperre eingerichtet ist.</string>
+    <string name="app_lock_screen_title">AboCheck ist gesperrt</string>
+    <string name="app_lock_screen_body">Entsperre die App mit deinem Fingerabdruck, Gesicht oder deiner Geräte-PIN.</string>
+    <string name="app_lock_action_unlock">Entsperren</string>
+    <string name="app_lock_status_cancelled">Entsperrung abgebrochen. Tippe auf „Entsperren“, um fortzufahren.</string>
+    <string name="app_lock_error_lockout">Zu viele Fehlversuche. Warte einen Moment oder nutze deine Geräte-PIN.</string>
+    <string name="app_lock_error_lockout_permanent">Biometrie wurde vorübergehend gesperrt. Entsperre zuerst dein Gerät mit PIN, Muster oder Passwort.</string>
+    <string name="app_lock_error_generic">Entsperrung fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="app_lock_cd_lock_screen">Sperrbildschirm von AboCheck</string>
+
+    <!-- CSV-Export (Excel) -->
+    <string name="settings_csv_export_title">Als CSV exportieren (Excel)</string>
+    <string name="settings_csv_export_body_one">Exportiert 1 Abo (inkl. Archiv) als Tabelle für Excel &amp; Haushaltsbuch.</string>
+    <string name="settings_csv_export_body_many">Exportiert alle %1$d Abos (inkl. Archiv) als Tabelle für Excel &amp; Haushaltsbuch.</string>
+    <string name="settings_csv_export_empty">Keine Abos zum Exportieren vorhanden</string>
+    <string name="settings_csv_export_dialog_title">CSV-Tabelle unverschlüsselt speichern?</string>
+    <string name="settings_csv_export_dialog_body_one">Die CSV-Datei enthält dein Abo (inkl. Preis, Vertragsnummer und Notizen) unverschlüsselt im Klartext für Excel oder dein Haushaltsbuch. Sie dient nur zur Auswertung – nutze für eine Wiederherstellung in AboCheck das JSON-Backup.</string>
+    <string name="settings_csv_export_dialog_body_many">Die CSV-Datei enthält alle %1$d Abos (inkl. Preisen, Vertragsnummern und Notizen) unverschlüsselt im Klartext für Excel oder dein Haushaltsbuch. Sie dient nur zur Auswertung – nutze für eine Wiederherstellung in AboCheck das JSON-Backup.</string>
+    <string name="settings_csv_choose_location">Speicherort wählen</string>
+    <string name="snackbar_csv_saved_one">CSV-Export mit 1 Abo gespeichert</string>
+    <string name="snackbar_csv_saved_many">CSV-Export mit %1$d Abos gespeichert</string>
+    <string name="error_csv_export_failed">CSV-Export konnte nicht gespeichert werden. Prüfe den Speicherort und versuche es erneut.</string>
+    <string name="cd_csv_export_loading">CSV-Export wird erstellt</string>
 </resources>

@@ -7,6 +7,8 @@ import com.google.common.truth.Truth.assertThat
 import de.abokiller.data.export.BackupFileManager
 import de.abokiller.data.export.BackupImportMode
 import de.abokiller.data.export.BackupImportResult
+import de.abokiller.data.export.CsvExportFileManager
+import de.abokiller.domain.model.AppLockTimeout
 import de.abokiller.domain.model.Subscription
 import de.abokiller.domain.model.SubscriptionStatus
 import de.abokiller.domain.model.ThemeMode
@@ -15,9 +17,11 @@ import de.abokiller.domain.repository.ReminderScheduler
 import de.abokiller.domain.repository.SubscriptionRepository
 import de.abokiller.domain.repository.UpdateCacheCleaner
 import de.abokiller.domain.repository.UserPreferencesRepository
+import de.abokiller.domain.usecase.CalculateCostsUseCase
 import de.abokiller.domain.usecase.DeleteAllDataUseCase
 import de.abokiller.domain.usecase.ValidateSubscriptionUseCase
 import de.abokiller.notifications.NotificationPublisher
+import de.abokiller.security.BiometricAuthManager
 import de.abokiller.ui.MainDispatcherRule
 import de.abokiller.update.UpdateCheckStatus
 import de.abokiller.update.UpdateController
@@ -42,15 +46,66 @@ class SettingsViewModelTest {
     private val clock = Clock.fixed(Instant.parse("2026-06-01T08:00:00Z"), ZoneOffset.UTC)
 
     @Test
-    fun `exposes privacy-first opt-in defaults for auto update check and screen protection`() = runTest {
+    fun `exposes privacy-first opt-in defaults for auto update check, screen protection and app lock`() = runTest {
         val viewModel = createViewModel()
 
         viewModel.uiState.test {
             val state = awaitItem()
             assertThat(state.preferences.autoUpdateCheckEnabled).isFalse()
             assertThat(state.preferences.screenProtectionEnabled).isFalse()
+            assertThat(state.preferences.appLockEnabled).isFalse()
+            assertThat(state.preferences.appLockTimeout).isEqualTo(AppLockTimeout.IMMEDIATE)
+            assertThat(state.isCsvExportBusy).isFalse()
             cancelAndIgnoreRemainingEvents()
         }
+    }
+
+    @Test
+    fun `setAppLockEnabled updates appLockEnabled preference in uiState`() = runTest {
+        val viewModel = createViewModel()
+
+        viewModel.uiState.test {
+            val initial = awaitItem()
+            assertThat(initial.preferences.appLockEnabled).isFalse()
+
+            viewModel.setAppLockEnabled(true)
+            val enabledState = awaitItem()
+            assertThat(enabledState.preferences.appLockEnabled).isTrue()
+
+            viewModel.setAppLockEnabled(false)
+            val disabledState = awaitItem()
+            assertThat(disabledState.preferences.appLockEnabled).isFalse()
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `setAppLockTimeout updates appLockTimeout preference in uiState`() = runTest {
+        val viewModel = createViewModel()
+
+        viewModel.uiState.test {
+            val initial = awaitItem()
+            assertThat(initial.preferences.appLockTimeout).isEqualTo(AppLockTimeout.IMMEDIATE)
+
+            viewModel.setAppLockTimeout(AppLockTimeout.ONE_MINUTE)
+            assertThat(awaitItem().preferences.appLockTimeout).isEqualTo(AppLockTimeout.ONE_MINUTE)
+
+            viewModel.setAppLockTimeout(AppLockTimeout.FIVE_MINUTES)
+            assertThat(awaitItem().preferences.appLockTimeout).isEqualTo(AppLockTimeout.FIVE_MINUTES)
+
+            viewModel.setAppLockTimeout(AppLockTimeout.IMMEDIATE)
+            assertThat(awaitItem().preferences.appLockTimeout).isEqualTo(AppLockTimeout.IMMEDIATE)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `buildSuggestedCsvFileName uses current date from injected clock`() {
+        val viewModel = createViewModel()
+
+        assertThat(viewModel.buildSuggestedCsvFileName()).isEqualTo("AboCheck-Export-2026-06-01.csv")
     }
 
     @Test
@@ -118,10 +173,18 @@ class SettingsViewModelTest {
                 clock = clock,
                 ioDispatcher = mainDispatcherRule.testDispatcher,
             ),
+            csvExportFileManager = CsvExportFileManager(
+                context = stubContext,
+                subscriptionRepository = subscriptionRepo,
+                calculateCostsUseCase = CalculateCostsUseCase(),
+                clock = clock,
+                ioDispatcher = mainDispatcherRule.testDispatcher,
+            ),
             notificationPublisher = NotificationPublisher(
                 context = stubContext,
                 clock = clock,
             ),
+            biometricAuthManager = BiometricAuthManager(),
         )
     }
 
@@ -204,6 +267,14 @@ class SettingsViewModelTest {
 
         override suspend fun setScreenProtectionEnabled(enabled: Boolean) {
             state.value = state.value.copy(screenProtectionEnabled = enabled)
+        }
+
+        override suspend fun setAppLockEnabled(enabled: Boolean) {
+            state.value = state.value.copy(appLockEnabled = enabled)
+        }
+
+        override suspend fun setAppLockTimeout(timeout: AppLockTimeout) {
+            state.value = state.value.copy(appLockTimeout = timeout)
         }
 
         override suspend fun resetAll() {

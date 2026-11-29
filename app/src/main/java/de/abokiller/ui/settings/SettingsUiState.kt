@@ -11,6 +11,7 @@ data class SettingsUiState(
     val totalSubscriptionCount: Int = 0,
     val isDeletingAll: Boolean = false,
     val isBackupBusy: Boolean = false,
+    val isCsvExportBusy: Boolean = false,
     val pendingRestorePayload: BackupPayload? = null,
     val backupImportError: BackupError? = null,
     val updateCheckStatus: UpdateCheckStatus = UpdateCheckStatus.Idle,

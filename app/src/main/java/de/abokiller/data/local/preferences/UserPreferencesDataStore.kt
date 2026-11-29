@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import de.abokiller.domain.model.AppLockTimeout
 import de.abokiller.domain.model.ThemeMode
 import de.abokiller.domain.model.UserPreferences
 import java.io.IOException
@@ -59,6 +60,11 @@ class UserPreferencesDataStore @Inject constructor(
                         .coerceAtLeast(0),
                 screenProtectionEnabled =
                     prefs[Keys.SCREEN_PROTECTION_ENABLED] ?: DEFAULT_SCREEN_PROTECTION_ENABLED,
+                appLockEnabled =
+                    prefs[Keys.APP_LOCK_ENABLED] ?: DEFAULT_APP_LOCK_ENABLED,
+                appLockTimeout = prefs[Keys.APP_LOCK_TIMEOUT]
+                    ?.let { raw -> runCatching { AppLockTimeout.fromDbValue(raw) }.getOrNull() }
+                    ?: DEFAULT_APP_LOCK_TIMEOUT,
             )
         }
 
@@ -129,6 +135,18 @@ class UserPreferencesDataStore @Inject constructor(
         }
     }
 
+    suspend fun setAppLockEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[Keys.APP_LOCK_ENABLED] = enabled
+        }
+    }
+
+    suspend fun setAppLockTimeout(timeout: AppLockTimeout) {
+        dataStore.edit { prefs ->
+            prefs[Keys.APP_LOCK_TIMEOUT] = timeout.dbValue
+        }
+    }
+
     /**
      * Löscht alle gespeicherten App-Einstellungen (im Rahmen der vollständigen Datenlöschung).
      */
@@ -160,6 +178,8 @@ class UserPreferencesDataStore @Inject constructor(
         const val DEFAULT_LAST_UPDATE_CHECK_EPOCH_MILLIS: Long = 0L
         const val DEFAULT_DISMISSED_UPDATE_VERSION_CODE: Int = 0
         const val DEFAULT_SCREEN_PROTECTION_ENABLED: Boolean = false
+        const val DEFAULT_APP_LOCK_ENABLED: Boolean = false
+        val DEFAULT_APP_LOCK_TIMEOUT: AppLockTimeout = AppLockTimeout.IMMEDIATE
 
         object Keys {
             val DEFAULT_REMINDER_HOUR = intPreferencesKey("default_reminder_hour")
@@ -175,6 +195,8 @@ class UserPreferencesDataStore @Inject constructor(
             val LAST_UPDATE_CHECK_EPOCH_MILLIS = longPreferencesKey("last_update_check_epoch_millis")
             val DISMISSED_UPDATE_VERSION_CODE = intPreferencesKey("dismissed_update_version_code")
             val SCREEN_PROTECTION_ENABLED = booleanPreferencesKey("screen_protection_enabled")
+            val APP_LOCK_ENABLED = booleanPreferencesKey("app_lock_enabled")
+            val APP_LOCK_TIMEOUT = stringPreferencesKey("app_lock_timeout")
         }
     }
 }

@@ -18,6 +18,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import de.abokiller.domain.usecase.ValidateSubscriptionUseCase
+import de.abokiller.security.BiometricAuthManager
 import java.net.URI
 import java.net.URISyntaxException
 
@@ -88,6 +89,38 @@ object SystemIntents {
             context.startActivity(intent)
         } catch (_: ActivityNotFoundException) {
             // Kein Einstellungs-Handler auf dem Gerät verfügbar
+        }
+    }
+
+    /**
+     * Öffnet ab Android 11 den Systemdialog zum Einrichten einer Biometrie-/Displaysperre
+     * und fällt ansonsten (oder bei fehlendem Handler) sicher auf die allgemeinen
+     * Android-Sicherheitseinstellungen zurück.
+     */
+    fun openSecuritySettings(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val enrollIntent = Intent(Settings.ACTION_BIOMETRIC_ENROLL).apply {
+                putExtra(
+                    Settings.EXTRA_BIOMETRIC_AUTHENTICATORS_ALLOWED,
+                    BiometricAuthManager.ALLOWED_AUTHENTICATORS,
+                )
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            try {
+                context.startActivity(enrollIntent)
+                return
+            } catch (_: ActivityNotFoundException) {
+                // Fallback auf allgemeine Sicherheitseinstellungen unten
+            }
+        }
+
+        val fallbackIntent = Intent(Settings.ACTION_SECURITY_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        try {
+            context.startActivity(fallbackIntent)
+        } catch (_: ActivityNotFoundException) {
+            // Kein Sicherheits-Einstellungs-Handler auf dem Gerät verfügbar
         }
     }
 

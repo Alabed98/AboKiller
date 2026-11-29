@@ -1,5 +1,6 @@
 package de.abokiller.domain.repository
 
+import de.abokiller.domain.model.AppLockTimeout
 import de.abokiller.domain.model.ThemeMode
 import de.abokiller.domain.model.UserPreferences
 import kotlinx.coroutines.flow.Flow
@@ -20,5 +21,7 @@ interface UserPreferencesRepository {
     suspend fun setLastUpdateCheckEpochMillis(epochMillis: Long)
     suspend fun setDismissedUpdateVersionCode(versionCode: Int)
     suspend fun setScreenProtectionEnabled(enabled: Boolean)
+    suspend fun setAppLockEnabled(enabled: Boolean)
+    suspend fun setAppLockTimeout(timeout: AppLockTimeout)
     suspend fun resetAll()
 }

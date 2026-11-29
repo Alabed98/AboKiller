@@ -43,8 +43,8 @@ android {
         applicationId = "de.abocheck"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "1.3.0"
 
         buildConfigField("String", "UPDATE_REPO_OWNER", "\"Alabed98\"")
         buildConfigField("String", "UPDATE_REPO_NAME", "\"AboKiller\"")
@@ -147,9 +147,10 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
-    // DataStore & WorkManager
+    // DataStore, WorkManager & Biometrie
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.biometric)
 
     // Hilt (DI) mit KSP
     implementation(libs.hilt.android)

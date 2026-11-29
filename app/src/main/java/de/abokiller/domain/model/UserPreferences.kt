@@ -15,4 +15,6 @@ data class UserPreferences(
     val lastUpdateCheckEpochMillis: Long = 0L,
     val dismissedUpdateVersionCode: Int = 0,
     val screenProtectionEnabled: Boolean = false,
+    val appLockEnabled: Boolean = false,
+    val appLockTimeout: AppLockTimeout = AppLockTimeout.IMMEDIATE,
 )
